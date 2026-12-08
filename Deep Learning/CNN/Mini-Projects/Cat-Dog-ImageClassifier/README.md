@@ -174,15 +174,14 @@ test_datagen = ImageDataGenerator(rescale=1./255)
 
 ## 🛠️ Tech Stack
 
-<p>
-  <img src="https://shields.io" alt="Python" />
-  <img src="https://shields.io" alt="TensorFlow" />
-  <img src="https://shields.io" alt="Keras" />
-  <img src="https://shields.io" alt="NumPy" />
-  <img src="https://shields.io" alt="OpenCV" />
-  <img src="https://shields.io" alt="Matplotlib" />
-  <img src="https://shields.io" alt="Google Colab" />
-</p>
+![Python](https://shields.io)
+![TensorFlow](https://shields.io)
+![Keras](https://shields.io)
+![NumPy](https://shields.io)
+![OpenCV](https://shields.io)
+![Matplotlib](https://shields.io)
+![Google Colab](https://shields.io)
+
 
 ---
 
