@@ -4,10 +4,10 @@
 ### **CNN Baseline vs. Data Augmentation • Computer Vision Mini-Project**
 
 <p>
-  <img src="https://shields.io" />
-  <img src="https://shields.io" />
-  <img src="https://shields.io" />
-  <img src="https://shields.io" />
+  <img src="https://shields.io" alt="Python" />
+  <img src="https://shields.io" alt="TensorFlow" />
+  <img src="https://shields.io" alt="Keras" />
+  <img src="https://shields.io" alt="Status" />
 </p>
 
 <p>
@@ -175,13 +175,13 @@ test_datagen = ImageDataGenerator(rescale=1./255)
 ## 🛠️ Tech Stack
 
 <p>
-  <img src="https://shields.io" />
-  <img src="https://shields.io" />
-  <img src="https://shields.io" />
-  <img src="https://shields.io" />
-  <img src="https://shields.io" />
-  <img src="https://shields.io" />
-  <img src="https://shields.io" />
+  <img src="https://shields.io" alt="Python" />
+  <img src="https://shields.io" alt="TensorFlow" />
+  <img src="https://shields.io" alt="Keras" />
+  <img src="https://shields.io" alt="NumPy" />
+  <img src="https://shields.io" alt="OpenCV" />
+  <img src="https://shields.io" alt="Matplotlib" />
+  <img src="https://shields.io" alt="Google Colab" />
 </p>
 
 ---
