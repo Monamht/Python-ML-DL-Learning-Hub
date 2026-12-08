@@ -3,12 +3,7 @@
 # 🐱🐶 Cat vs. Dog Image Classifier
 ### **CNN Baseline vs. Data Augmentation • Computer Vision Mini-Project**
 
-<p>
-  <img src="https://shields.io" alt="Python" />
-  <img src="https://shields.io" alt="TensorFlow" />
-  <img src="https://shields.io" alt="Keras" />
-  <img src="https://shields.io" alt="Status" />
-</p>
+`🐍 PYTHON 3.X` &nbsp;•&nbsp; `🧠 TENSORFLOW 2.X` &nbsp;•&nbsp; `🔥 KERAS` &nbsp;•&nbsp; `👁️ COMPUTER VISION` &nbsp;•&nbsp; `✅ COMPLETED`
 
 <p>
   <a href="#-project-overview">Overview</a> •
@@ -20,7 +15,7 @@
 
 ---
 
-*Part of the **[Python-ML-DL-Learning-Hub](https://github.com)** — Learning by Building • Understanding by Implementing*
+*Part of **Python-ML-DL-Learning-Hub** (`Monamht`) — Learning by Building • Understanding by Implementing*
 
 </div>
 
@@ -73,7 +68,7 @@ Cats-vs-Dogs-Image-Classifier/
 | Attribute | Specification |
 | :--- | :--- |
 | **Source** | Kaggle — Dogs vs. Cats (`salader/dogs-vs-cats`) |
-| **Classes** | `0` → Cat 🐱 &nbsp;|&nbsp; `1` → Dog 🐶 |
+| **Classes** | `0` → Cat 🐱 &nbsp;\|&nbsp; `1` → Dog 🐶 |
 | **Input Shape** | `(256, 256, 3)` RGB Images |
 | **Normalization** | Pixel values scaled from `[0, 255]` → `[0, 1]` |
 | **Data Loaders** | `image_dataset_from_directory` (Stage 1) &nbsp;•&nbsp; `ImageDataGenerator.flow_from_directory` (Stage 2) |
@@ -153,7 +148,7 @@ test_datagen = ImageDataGenerator(rescale=1./255)
 | **v1** | `01_cats_vs_dogs_baseline_cnn.ipynb` | Baseline CNN + BatchNorm + Dropout | `~95%+` | `~80–83%` | ⚠️ Overfitting (Wide train-val gap) |
 | **v2** | `02_cats_vs_dogs_data_augmentation.ipynb` | Baseline CNN + `ImageDataGenerator` | `~88–91%` | `~86–89%` | ✅ Better Generalization |
 
-> *Tip: Update the exact accuracy numbers above with your final notebook outputs, and optionally drop your Matplotlib accuracy/loss plot PNGs right below this table!*
+> *Tip: Update the exact accuracy numbers above with your final notebook outputs.*
 
 <br/>
 
@@ -174,14 +169,13 @@ test_datagen = ImageDataGenerator(rescale=1./255)
 
 ## 🛠️ Tech Stack
 
-![Python](https://shields.io)
-![TensorFlow](https://shields.io)
-![Keras](https://shields.io)
-![NumPy](https://shields.io)
-![OpenCV](https://shields.io)
-![Matplotlib](https://shields.io)
-![Google Colab](https://shields.io)
-
+| Category | Tools & Libraries |
+| :--- | :--- |
+| **Language** | `Python 3.x` |
+| **Deep Learning** | `TensorFlow 2.x` • `Keras` |
+| **Data & Vision** | `NumPy` • `OpenCV (cv2)` • `PIL` |
+| **Visualization** | `Matplotlib` |
+| **Environment** | `Google Colab (GPU)` • `Kaggle API` |
 
 ---
 
