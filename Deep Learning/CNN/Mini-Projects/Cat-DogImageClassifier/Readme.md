@@ -1,9 +1,9 @@
 # 🐱🐶 Cat vs. Dog Image Classifier
 
-[![Open In Colab](https://google.com)](https://google.com)
-![Python](https://shields.io)
-![TensorFlow](https://shields.io)
-![OpenCV](https://shields.io)
+> **[🚀 Open Notebook in Google Colab](https://google.com)**
+>
+> `Python` • `TensorFlow` • `Keras` • `OpenCV` • `Google Colab`
+
 
 A **Convolutional Neural Network (CNN)** deep learning model built with TensorFlow and Keras to classify images as either a **Cat** or a **Dog**, complete with a custom inference pipeline for testing on new images.
 
