@@ -2,75 +2,85 @@
 
 > **[🚀 Open Notebook in Google Colab](https://google.com)**
 >
-> `Python` • `TensorFlow` • `Keras` • `OpenCV` • `Google Colab`
+> `Python` • `TensorFlow / Keras` • `KaggleHub` • `OpenCV` • `Matplotlib`
 
-
-A **Convolutional Neural Network (CNN)** deep learning model built with TensorFlow and Keras to classify images as either a **Cat** or a **Dog**, complete with a custom inference pipeline for testing on new images.
+A **Convolutional Neural Network (CNN)** built with TensorFlow and Keras to classify images of cats and dogs. The pipeline automates dataset retrieval via `kagglehub`, normalizes image tensors, trains a 3-block CNN with `BatchNormalization` and `Dropout`, visualizes learning curves, and runs single-image inference.
 
 ---
 
 ## 📌 Project Overview
 
-Image classification is a foundational task in Computer Vision. This project demonstrates how a CNN extracts spatial features—such as edges, textures, ear shapes, and facial structures—to distinguish between cats and dogs with high accuracy.
+This project walks through a complete end-to-end binary image classification workflow across **7 structured steps**:
 
-### ✨ Key Features
-* **End-to-End Pipeline:** Covers data loading, preprocessing, model architecture, training, evaluation, and single-image inference.
-* **Image Normalization & Resizing:** Standardizes input images to `256 × 256 × 3` RGB tensors scaled to `[0, 1]`.
-* **Custom Inference Script:** Allows uploading any new `.jpg` or `.png` image in Google Colab to get instant class predictions.
-
----
-
-## 🛠️ Tech Stack
-
-| Category | Tools & Libraries |
-| :--- | :--- |
-| **Language** | Python |
-| **Deep Learning** | TensorFlow, Keras |
-| **Image Processing** | OpenCV (`cv2`), NumPy |
-| **Visualization** | Matplotlib |
-| **Environment** | Google Colab |
+1. **Automated Dataset Download:** Fetches the `salader/dogsvscats` dataset directly using `kagglehub`.
+2. **Directory-Based Loading:** Streams training and validation splits via `keras.utils.image_dataset_from_directory` (`batch_size=32`, `256×256`).
+3. **Pixel Normalization:** Rescales `[0, 255]` uint8 pixel values to `[0, 1]` `float32` tensors using `tf.data.Dataset.map()`.
+4. **Custom CNN Architecture:** Extracts hierarchical visual features across three convolutional blocks followed by regularized dense layers.
+5. **Model Training:** Compiles with `adam` and `binary_crossentropy` over `10` epochs (optimized for Colab T4 GPU).
+6. **Performance Visualization:** Plots side-by-side training vs. validation accuracy and loss curves.
+7. **Custom Inference Pipeline:** Loads, resizes, normalizes, and predicts the class of newly uploaded images using OpenCV.
 
 ---
 
-## 🧠 Model & Pipeline Architecture
+## 📊 Dataset
+
+* **Source:** [`salader/dogsvscats`](https://kaggle.com) (fetched programmatically via `kagglehub.dataset_download`)
+* **Input Resolution:** `256 × 256 × 3` (RGB)
+* **Batch Size:** `32`
+* **Class Encoding:** Inferred alphabetically (`0` = Cat, `1` = Dog)
+
+---
+
+## 🧠 CNN Model Architecture
+
+The model uses a `Sequential` architecture with three progressive convolutional blocks (`32 → 64 → 128` filters), each stabilized with **Batch Normalization** and downsampled via **Max Pooling**, followed by **Dropout (`0.1`)** regularization before classification:
 
 ```text
-Input Image (256x256x3)
+Input Image (256 × 256 × 3)
        │
        ▼
-Normalization (/ 255.0)
+┌─────────────────────────────────────────────────────────┐
+│ Block 1: Conv2D (32, 3×3, ReLU) ➔ BatchNorm ➔ MaxPool2D │
+├─────────────────────────────────────────────────────────┤
+│ Block 2: Conv2D (64, 3×3, ReLU) ➔ BatchNorm ➔ MaxPool2D │
+├─────────────────────────────────────────────────────────┤
+│ Block 3: Conv2D (128, 3×3, ReLU) ➔ BatchNorm ➔ MaxPool2D│
+└─────────────────────────────────────────────────────────┘
        │
        ▼
-Convolutional & Pooling Layers (Feature Extraction)
+    Flatten
        │
        ▼
-Flatten & Dense Layers (Classification Head)
+Dense (128, ReLU) ➔ Dropout (0.1)
        │
        ▼
-Sigmoid Output (< 0.5 ➔ 🐱 Cat | ≥ 0.5 ➔ 🐶 Dog)
+Dense (64, ReLU)  ➔ Dropout (0.1)
+       │
+       ▼
+Dense (1, Sigmoid) ➔ Output (< 0.5: 🐱 Cat | ≥ 0.5: 🐶 Dog)
 ```
+
+### ⚙️ Training Configuration
+
+| Parameter | Value |
+| :--- | :--- |
+| **Optimizer** | Adam |
+| **Loss Function** | Binary Cross-Entropy (`binary_crossentropy`) |
+| **Metrics** | Accuracy |
+| **Epochs** | 10 |
+| **Hardware** | Google Colab T4 GPU |
 
 ---
 
 ## 🚀 How to Run
 
-### 1. Run in Google Colab (Recommended)
-Click the **"Open in Colab"** badge at the top of this README to launch the notebook directly in your browser with GPU support.
+### 1. Launch in Google Colab
+Click the **[Open Notebook in Google Colab](https://google.com)** link at the top, switch your runtime to **T4 GPU** (`Runtime → Change runtime type → T4 GPU`), and run all cells.
 
-### 2. Test on Your Own Image
-1. Run all training cells in the notebook.
-2. Upload a test image (e.g., `cat.jpg` or `dog.jpg`) into the Colab `/content/` directory.
-3. Run the **Inference** section at the bottom of the notebook:
-
-```python
-# Resize and normalize image
-test_img_resized = cv2.resize(test_img_rgb, (256, 256))
-test_input = test_img_resized.reshape((1, 256, 256, 3)) / 255.0
-
-# Predict class
-prediction = model.predict(test_input)
-print("Prediction:", "It's a CAT! 🐱" if prediction[0][0] < 0.5 else "It's a DOG! 🐶")
-```
+### 2. Predict on a New Image
+1. Upload a test image (e.g., `cat.jpg` or `dog.jpg`) to your Colab session storage (`/content/`).
+2. Update `image_path` in **Section 7** to match your uploaded filename (e.g., `'/content/cat.jpg'`).
+3. Run the inference cell to display the image and view the predicted label along with the raw sigmoid score.
 
 ---
 
@@ -78,19 +88,19 @@ print("Prediction:", "It's a CAT! 🐱" if prediction[0][0] < 0.5 else "It's a D
 
 ```text
 Cat-DogImageClassifier/
-├── cats_vs_dog_ImageClassifier.ipynb   # Main model training & inference notebook
+├── cats_vs_dog_ImageClassifier.ipynb   # Complete 7-step training, evaluation & inference notebook
 └── README.md                           # Project documentation
 ```
 
 ---
 
-## 📈 Future Improvements
-* [ ] Add **Data Augmentation** (random flips, rotations, zoom) to reduce overfitting.
-* [ ] Experiment with **Transfer Learning** (e.g., MobileNetV2, VGG16, ResNet50).
-* [ ] Deploy the trained model as an interactive web app using **Gradio** or **Streamlit**.
+## 🔮 Future Enhancements
+* [ ] Apply **Data Augmentation** (`RandomFlip`, `RandomRotation`, `RandomZoom`) to further reduce overfitting.
+* [ ] Add **EarlyStopping** and **ModelCheckpoint** callbacks to automatically save the best weights.
+* [ ] Benchmark against **Transfer Learning** backbones such as `MobileNetV2` or `ResNet50`.
 
 ---
 
 <p align="center">
-  Made with ❤️ as part of the <b>Python-ML-DL-Learning-Hub</b>
+  Part of the <b>Python-ML-DL-Learning-Hub</b> repository
 </p>
