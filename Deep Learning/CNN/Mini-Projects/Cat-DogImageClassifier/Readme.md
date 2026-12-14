@@ -1,7 +1,5 @@
 # 🐱🐶 Cat vs. Dog Image Classifier
 
-> **[🚀 Open Notebook in Google Colab](https://google.com)**
->
 > `Python` • `TensorFlow / Keras` • `KaggleHub` • `OpenCV` • `Matplotlib`
 
 A **Convolutional Neural Network (CNN)** built with TensorFlow and Keras to classify images of cats and dogs. The pipeline automates dataset retrieval via `kagglehub`, normalizes image tensors, trains a 3-block CNN with `BatchNormalization` and `Dropout`, visualizes learning curves, and runs single-image inference.
